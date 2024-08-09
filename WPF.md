@@ -1,1 +1,1 @@
-# Windows Presentation Foundation - more modern approach
+# Windows Presentation Foundation
