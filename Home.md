@@ -5,4 +5,4 @@ Digitaalisen median mallinnus ja tulostus -tutkinnon osan töissä tarvittavia l
 * Tietokannan ja siihen sisältyvien objektien luominen SQL Server Management Studion avulla
 * Tietokantayhteyden toiminnan testaaminen jollakin sopivalla työkalulla
 * Windows Forms -projektin luominen Visual Studioon ja sovelluksen käyttöliittymän rakentaminen Data Sources -työkalun avulla
-* Windows Presentation Foundation -projektin luominen Visual Studioon ja käyttöliittymän rakentaminen uudelleen.
+* Windows Presentation Foundation -projektin luominen Visual Studioon ja käyttöliittymän rakentaminen uudelleen
