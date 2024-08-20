@@ -25,3 +25,10 @@ Näkymää hyödynntetään seuraavassa lomakeessa:
 
 ![image](https://github.com/user-attachments/assets/412c107b-d26a-4f6b-bfa9-aa8f59d517d8)
 
+Sovellusta varten tarvitaan seuraavat näkymät
+
+* Lainassa olevat laitteet: lainauspäivä on määritelty, palautuspäivä puuttuu
+* Vapaat laitteet, ei lainauspäivää, joka tänään tai tulevaisuudessa
+* Laitteet, joista varaus nyt tai tulevaisuudessa
+
+:bulb: NULL-arvot, suurempi tai yhtäsuuri, joukko-opillinen erotus (EXCEPT)
