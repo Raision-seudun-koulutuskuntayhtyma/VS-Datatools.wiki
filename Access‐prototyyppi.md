@@ -21,3 +21,7 @@ SELECT        TOP (100) PERCENT LainaajaID, Sukunimi + ' ' + Etunimi AS Kokonimi
 FROM            dbo.Lainaaja
 GO
 ```
+Näkymää hyödynntetään seuraavassa lomakeessa:
+
+![image](https://github.com/user-attachments/assets/412c107b-d26a-4f6b-bfa9-aa8f59d517d8)
+
