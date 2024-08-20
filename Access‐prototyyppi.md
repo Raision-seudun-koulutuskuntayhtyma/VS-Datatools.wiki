@@ -28,7 +28,7 @@ Näkymää hyödynntetään seuraavassa lomakeessa:
 Sovellusta varten tarvitaan seuraavat näkymät
 
 * Lainassa olevat laitteet: lainauspäivä on määritelty, palautuspäivä puuttuu
-* Vapaat laitteet, ei lainauspäivää, joka tänään tai tulevaisuudessa
+* Vapaat laitteet, ei lainauspäivää, joka olisi tänään tai tulevaisuudessa ja palautuspäivä kirjaamatta
 * Laitteet, joista varaus nyt tai tulevaisuudessa
 
 :bulb: NULL-arvot, suurempi tai yhtäsuuri, joukko-opillinen erotus (EXCEPT)
