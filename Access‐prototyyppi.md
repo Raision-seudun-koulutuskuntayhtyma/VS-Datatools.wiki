@@ -30,6 +30,9 @@ Sovellusta varten tarvitaan seuraavat näkymät
 * Lainassa olevat laitteet: lainauspäivä on määritelty, palautuspäivä puuttuu
 * Vapaat laitteet, ei lainauspäivää, joka olisi tänään tai tulevaisuudessa ja palautuspäivä kirjaamatta
 * Laitteet, joista varaus nyt tai tulevaisuudessa
+* Laitteet, jotka ovat lainassa tai niistä on varaus tälle päivälle eli onko laite tänään varattuja
+* Laitteet, jotka ovat tänään vapaana
+* Laitteet, jotka ovat vapaana halutulla aikavälillä
 
 :bulb: NULL-arvot, suurempi tai yhtäsuuri, joukko-opillinen erotus (EXCEPT)
 
