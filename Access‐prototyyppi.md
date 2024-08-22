@@ -187,5 +187,25 @@ SELECT *
 FROM dbo.Laite
 WHERE LaiteID NOT IN (SELECT dbo.IDListaEiVapaaTanaan.LaiteID FROM dbo.IDListaEiVapaaTanaan)
 ```
-Esimerkissä näytetään laitteen kaikki tiedot. Jos halutaan pelkät ID:t muutetaan tähden tilalle `dbo.Laite.LaiteID`.
+Esimerkissä näytetään laitteen kaikki tiedot. Jos halutaan pelkät ID:t, muutetaan tähden tilalle `dbo.Laite.LaiteID`.
 
+Joukko-opin avulla tuotetusta vapaiden laitteiden ID-listanäkymää käytetään lopuksi Laitevalinta-yhdistelmäruudun tietolähteenä luomalla seuraava näkymä:
+
+```tsql
+USE [Laite]
+GO
+
+/****** Object:  View [dbo].[LaiteValintaVapaaTanaan]    Script Date: 22.8.2024 14.09.01 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE VIEW [dbo].[LaiteValintaVapaaTanaan]
+AS
+SELECT        dbo.Laite.LaiteID, dbo.Laite.Laitetyyppi, dbo.Laite.Nimi, dbo.Laite.Lisatieto
+FROM            dbo.Laite INNER JOIN
+                         dbo.IDListaVapaatLaitteetTanaan ON dbo.Laite.LaiteID = dbo.IDListaVapaatLaitteetTanaan.LaiteID
+GO
+```
