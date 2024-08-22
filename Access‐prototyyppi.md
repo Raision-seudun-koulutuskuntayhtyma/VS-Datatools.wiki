@@ -62,3 +62,32 @@ FROM            dbo.Lainaus INNER JOIN
 WHERE        (dbo.Lainaus.Palautuaspaiva IS NULL)
 GO
 ```
+## Aktiiviset varaukset
+Aktiiviset varaukset saadaan seuraavasta näkymästä:
+
+```tsql
+USE [Laite]
+GO
+
+/****** Object:  View [dbo].[AktiivisetVaraukset]    Script Date: 22.8.2024 13.19.58 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE VIEW [dbo].[AktiivisetVaraukset]
+AS
+SELECT        Laitetyyppi, Nimi, Alkaa, Paattyy, Sukunimi, Etunimi, Ryhma
+FROM            dbo.KaikkiVaraukset
+WHERE        (Paattyy >= GETDATE())
+GO
+```
+Näkymä näyttää varauksen tiedot, mikäli varaus päättyy tulevaisuudessa tai kuluvan päivän kuluessa. `Getdate()`-funktio palauttaa kuluvan päivän päivämäärän.
+
+## Listat laitetunnuksista
+Varattujen ja lainassa olevien laitteiden selvittämiseksi tietokantaan on luotu seuraavat näkymät
+* IDListaLainassa, joka antaa listana palauttamattomien laitteiden ID:t
+* IDListaVarausTanaan, joka listaa laitteet, joilla on varaus kuluvana päivänä
+* IDListaEiVapaaTanaan on unioni kahdesta edellisestä näkymästä. Listaa ID: sekä lainassa olevista että varatuista laitteista
+* IDListaVapaatLaitteetTanaan on lista kuluvana päivänä lainattavissa olevien laitteiden tunnuksista. Se on toteutettu joukko-opillisena erotuksena
