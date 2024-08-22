@@ -209,3 +209,6 @@ FROM            dbo.Laite INNER JOIN
                          dbo.IDListaVapaatLaitteetTanaan ON dbo.Laite.LaiteID = dbo.IDListaVapaatLaitteetTanaan.LaiteID
 GO
 ```
+Tämän näkymän avulla on toteutettu lomake `Uusi Lainauslomake` joka antaa ottaa lainaan vain vapaana olevia laitteita:
+
+![image](https://github.com/user-attachments/assets/4a72ffb2-08de-43b8-841d-f3320f73705a)
