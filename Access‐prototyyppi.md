@@ -32,3 +32,30 @@ Sovellusta varten tarvitaan seuraavat näkymät
 * Laitteet, joista varaus nyt tai tulevaisuudessa
 
 :bulb: NULL-arvot, suurempi tai yhtäsuuri, joukko-opillinen erotus (EXCEPT)
+
+## Näkymä lainassa olevista laitteista
+
+Seuraava SQL skripti luo näkymän, joka näyttää lainassa olevien laitteiden ja niiden lainaajien perustiedot
+
+```tsql
+-- Näkymä, joka näyttää lainassa olevien laitteiden ja niiden lainaajan tiedot
+
+USE [Laite]
+GO
+
+/****** Object:  View [dbo].[LainassaOlevatLaitteet]    Script Date: 22.8.2024 9.44.11 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE VIEW [dbo].[LainassaOlevatLaitteet]
+AS
+SELECT        dbo.Laite.Laitetyyppi, dbo.Laite.Nimi, dbo.Lainaus.Lainauspaiva, dbo.Lainaaja.Sukunimi, dbo.Lainaaja.Etunimi, dbo.Lainaaja.Ryhma, dbo.Lainaus.Palautuaspaiva
+FROM            dbo.Lainaus INNER JOIN
+                         dbo.Laite ON dbo.Lainaus.LaiteID = dbo.Laite.LaiteID INNER JOIN
+                         dbo.Lainaaja ON dbo.Lainaus.LainaajaID = dbo.Lainaaja.LainaajaID
+WHERE        (dbo.Lainaus.Palautuaspaiva IS NULL)
+GO
+```
