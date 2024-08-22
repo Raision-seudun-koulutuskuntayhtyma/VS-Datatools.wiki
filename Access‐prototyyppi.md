@@ -91,3 +91,101 @@ Varattujen ja lainassa olevien laitteiden selvittämiseksi tietokantaan on luotu
 * IDListaVarausTanaan, joka listaa laitteet, joilla on varaus kuluvana päivänä
 * IDListaEiVapaaTanaan on unioni kahdesta edellisestä näkymästä. Listaa ID: sekä lainassa olevista että varatuista laitteista
 * IDListaVapaatLaitteetTanaan on lista kuluvana päivänä lainattavissa olevien laitteiden tunnuksista. Se on toteutettu joukko-opillisena erotuksena
+
+### IDListaLainassa
+```tsql
+USE [Laite]
+GO
+
+/****** Object:  View [dbo].[IDListaLainassa]    Script Date: 22.8.2024 13.24.47 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE VIEW [dbo].[IDListaLainassa]
+AS
+SELECT        LaiteID
+FROM            dbo.Lainaus
+WHERE        (Palautuaspaiva IS NULL)
+GO
+```
+
+### IDListaVarausTanaan
+```tsql
+USE [Laite]
+GO
+
+/****** Object:  View [dbo].[IDListaVarausTanaan]    Script Date: 22.8.2024 13.36.14 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE VIEW [dbo].[IDListaVarausTanaan]
+AS
+SELECT        LaiteID
+FROM            dbo.Varaus
+WHERE        (Paattyy >= GETDATE()) AND (Alkaa <= GETDATE())
+GO
+```
+### IDListaEiVapaaTanaan
+
+```tsql
+USE [Laite]
+GO
+
+/****** Object:  View [dbo].[IDListaEiVapaaTanaan]    Script Date: 22.8.2024 13.38.03 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE VIEW [dbo].[IDListaEiVapaaTanaan]
+AS
+SELECT        dbo.IDListaLainassa.LaiteID
+FROM            dbo.IDListaLainassa 
+                       UNION
+SELECT dbo.IDListaVarausTanaan.LaiteID
+FROM dbo.IDListaVarausTanaan
+GO
+```
+
+### IDListaVapaatLaitteetTanaan
+
+```tsql
+USE [Laite]
+GO
+
+/****** Object:  View [dbo].[IDListaVapaatLaitteetTanaan]    Script Date: 22.8.2024 13.40.18 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE VIEW [dbo].[IDListaVapaatLaitteetTanaan]
+AS
+SELECT        dbo.Laite.LaiteID
+FROM            dbo.Laite
+EXCEPT
+SELECT dbo.IDListaEiVapaaTanaan.LaiteID
+FROM dbo.IDListaEiVapaaTanaan
+GO
+```
+Joukko-opillisen erotuksen sijaan olisi voinut myös käyttää listaehtoa:
+
+```tsql
+-- Esimerkki listan käyttämisestä kyselyn ehtona
+USE Laite
+GO
+
+SELECT * 
+FROM dbo.Laite
+WHERE LaiteID NOT IN (SELECT dbo.IDListaEiVapaaTanaan.LaiteID FROM dbo.IDListaEiVapaaTanaan)
+```
+Esimerkissä näytetään laitteen kaikki tiedot. Jos halutaan pelkät ID:t muutetaan tähden tilalle `dbo.Laite.LaiteID`.
+
