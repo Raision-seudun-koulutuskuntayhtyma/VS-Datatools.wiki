@@ -4,3 +4,11 @@ Kaikissa Windows-tietokoneissa on paikallinen pääkäyttäjätunnus. Oletuksena
 1. `A251-00\adm`
 tai
 2. `adm@a251-00.starasoft.intra`
+
+Kun SQL Server asennetaan pitää muistaa:
+
+* Valita seka-autentikaatio (mixed mode)
+* Antaa sa-tunnukselle salasana
+* Lisätä oma käyttäjätunnus SQL Server pääkäyttäjäksi
+* Lisätä paikallinen pääkäyttäjätunnus pääkäyttäjäksi
+* Lisätä toimialueen adm-tunnus pääkäyttäjäksi
