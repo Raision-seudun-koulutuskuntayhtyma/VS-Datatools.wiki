@@ -18,4 +18,14 @@ SELECT DB_ID('Esimerkki')
 -- Selvitetään tietokantaobjektin olemassaoloa funktiolla OBJECT_ID
 SELECT OBJECT_ID('AktiivisetVaraukset')
 ```
-Funktiolle annetaan parametriksi tietokantaobjektin nimi. Tarvittaessa nimeen voi lisätä skeman nimen
+Funktiolle annetaan parametriksi tietokantaobjektin nimi. Tarvittaessa nimeen voi lisätä skeman nimen, jos objekti sijaitsee jossain muussa nimiavaruudessa kuin oletuksena olevassa `dbo`:ssa.
+
+Seuraava skripti tuhoaa näkymän, jos se on olemassa:
+
+```tsql
+-- Selvitetään onko objekti olemassa
+IF OBJECT_ID('AktiivisetVaraukset') IS NOT NULL 
+-- Jos tulosjoukko ei ole tyhjä poistetaan näkymä
+DROP VIEW AktiivisetVaraukset
+```
+Objektin poistamisen jälkeen se voidaan tehdä uudelleen. SQL Server tuottaa skriptin poistamiseen ja uudelleen luomiseen. Se **ei** kuitenkaan tarkista objektin olemassaoloa. Jos objektia ei ole, kun sitä yritetään poistaa, syntyy virhetilanne ja skriptin suoritus päättyy kesken. Siksi skripteihin kannattaa lisätä olemassaolon tarkistus.
